@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="Ghassen Sghaier — Senior Java Backend Engineer specializing in Java, Spring Boot, Quarkus and distributed systems." />
+  <meta property="og:title" content="Ghassen Sghaier — Senior Java Backend Engineer" />
+  <meta property="og:description" content="Building reliable backend systems and scalable APIs." />
+  <title>Ghassen Sghaier — Senior Java Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10; --panel: #11151a; --panel2: #151a20; --line: #252c34;
+      --text: #f3f5f7; --muted: #9aa5b1; --soft: #c6cdd5;
+      --accent: #a7f3d0; --accent2: #67e8c1; --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .grain { position: fixed; inset: 0; pointer-events: none; opacity: .035; z-index: 10; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+    .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(11,13,16,.78); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #3b6557; border-radius: 10px; color: var(--accent); font-family: var(--mono); font-size: 13px; }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 17px; border-radius: 7px; border: 1px solid rgba(167,243,208,.4); color: var(--accent); font-size: 12px; font-family: var(--mono); letter-spacing: .02em; transition: .25s ease; }
+    .nav-cta:hover, .button:hover { background: var(--accent); color: #08110e; transform: translateY(-2px); }
+    .button.primary { background: var(--accent); color: #08110e; font-weight: 500; }
+    .button.primary:hover { background: #c7ffe6; }
+    .hero { min-height: 690px; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero:before { content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%; right: -100px; top: 0; background: radial-gradient(circle, rgba(48,131,103,.18), rgba(11,13,16,0) 68%); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 70px; align-items: center; position: relative; }
+    .eyebrow { color: var(--accent); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .16em; display: flex; align-items: center; gap: 12px; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+    h1 { font-size: clamp(46px, 7vw, 82px); line-height: 1.04; letter-spacing: -.075em; margin: 25px 0 24px; font-weight: 700; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 590px; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .availability { margin-top: 35px; display: flex; gap: 10px; align-items: center; color: var(--muted); font: 11px var(--mono); }
+    .pulse { width: 7px; height: 7px; background: var(--accent2); border-radius: 50%; box-shadow: 0 0 0 5px rgba(103,232,193,.09); }
+    .code-card { background: linear-gradient(145deg, rgba(23,31,35,.96), rgba(15,19,23,.96)); border: 1px solid #2a3936; border-radius: 14px; padding: 22px; box-shadow: 0 30px 90px rgba(0,0,0,.3); transform: rotate(2deg); }
+    .code-top { display: flex; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #46524f; }
+    .code-label { margin-left: auto; color: #72827d; font: 10px var(--mono); }
+    .code-line { font: 11px/2.1 var(--mono); color: #aab8b2; white-space: nowrap; }
+    .code-line .key { color: #a7f3d0; } .code-line .str { color: #e7c99a; } .code-line .dim { color: #62716c; }
+    .code-footer { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); color: #81918a; font: 10px var(--mono); }
+    .metrics { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .metric { padding: 4px 25px; border-right: 1px solid var(--line); }
+    .metric:first-child { padding-left: 0; } .metric:last-child { border: 0; }
+    .metric strong { display: block; font-size: 27px; letter-spacing: -.06em; }
+    .metric span { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    section { padding: 112px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 48px; }
+    .section-index { color: var(--accent); font: 11px var(--mono); letter-spacing: .1em; }
+    h2 { font-size: clamp(34px, 4vw, 48px); letter-spacing: -.065em; line-height: 1.1; margin: 13px 0 0; }
+    .section-intro { max-width: 390px; color: var(--muted); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
+    .about-copy { color: var(--soft); font-size: 15px; line-height: 2; }
+    .about-copy p { margin: 0 0 18px; }
+    .about-note { border-left: 1px solid var(--accent); padding: 5px 0 5px 20px; color: var(--muted); font-size: 12px; margin-top: 28px; }
+    .principles { display: grid; gap: 12px; }
+    .principle { padding: 19px 20px; border: 1px solid var(--line); background: rgba(255,255,255,.015); border-radius: 9px; display: flex; gap: 17px; align-items: flex-start; }
+    .principle-no { color: var(--accent); font: 11px var(--mono); padding-top: 3px; }
+    .principle strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .principle span { color: var(--muted); font-size: 11px; }
+    .skills-section { background: #0e1115; border-top: 1px solid #1b2229; border-bottom: 1px solid #1b2229; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .skill-card { min-height: 180px; padding: 25px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; transition: .25s; }
+    .skill-card:hover, .project:hover { border-color: #496b5e; transform: translateY(-4px); }
+    .skill-icon { color: var(--accent); font: 18px var(--mono); margin-bottom: 25px; }
+    .skill-card h3 { margin: 0 0 9px; font-size: 15px; letter-spacing: -.03em; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .tag { border: 1px solid #303a42; border-radius: 4px; color: #b9c3cb; padding: 6px 9px; font: 10px var(--mono); }
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience { display: grid; grid-template-columns: 190px 1fr; gap: 45px; padding: 34px 0; border-bottom: 1px solid var(--line); }
+    .exp-date { color: var(--accent); font: 11px var(--mono); padding-top: 5px; }
+    .exp-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .exp-title h3 { margin: 0; font-size: 19px; letter-spacing: -.04em; }
+    .exp-company { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .exp-desc { color: var(--muted); font-size: 12px; max-width: 720px; margin: 18px 0 0; line-height: 1.9; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .project { padding: 27px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg,#13191e,#0f1317); transition: .25s; min-height: 255px; }
+    .project-top { display: flex; justify-content: space-between; color: var(--accent); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .project h3 { font-size: 20px; letter-spacing: -.05em; margin: 28px 0 10px; }
+    .project p { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 0; }
+    .project .tags { margin-top: 22px; }
+    .contact-section { padding-bottom: 75px; }
+    .contact-panel { padding: 58px; border: 1px solid #355447; border-radius: 14px; background: radial-gradient(circle at 100% 0%, rgba(77,154,123,.15), transparent 45%), #11171a; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .contact-panel h2 { max-width: 620px; }
+    .contact-panel p { color: var(--muted); font-size: 13px; max-width: 500px; margin: 20px 0 0; }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #78838c; font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 20px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 45px; padding: 75px 0; }
+      .hero { min-height: auto; } .code-card { max-width: 440px; transform: none; }
+      .about-grid { gap: 40px; } .experience { grid-template-columns: 140px 1fr; gap: 25px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .nav-inner { height: 66px; } .nav-links { display: none; } .nav-cta { padding: 9px 12px; }
+      .hero-grid { padding: 70px 0 60px; } h1 { font-size: 48px; }
+      .metric-grid { grid-template-columns: repeat(2,1fr); row-gap: 22px; }
+      .metric { padding: 0 14px; } .metric:nth-child(2) { border: 0; } .metric:nth-child(3) { padding-left: 0; }
+      section { padding: 78px 0; } .section-head { display: block; margin-bottom: 32px; }
+      .section-intro { margin-top: 17px; } .about-grid, .skill-grid, .projects { grid-template-columns: 1fr; }
+      .experience { grid-template-columns: 1fr; gap: 10px; padding: 27px 0; }
+      .contact-panel { padding: 30px 23px; } .contact-actions { width: 100%; }
+      .contact-actions .button { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Ghassen Sghaier home"><span class="brand-mark">GS</span><span>GHASSEN SGHAIER</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#work">Selected work</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Backend engineering · API architecture</div>
+          <h1>Engineering<br>what's <span>next.</span></h1>
+          <p class="hero-copy">I'm Ghassen, a Senior Java Backend Engineer focused on building reliable services, scalable APIs and maintainable distributed systems. I turn complex requirements into software that works in production.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Start a conversation <span>↗</span></a>
+            <a class="button" href="#work">Explore my work <span>↓</span></a>
+          </div>
+          <div class="availability"><span class="pulse"></span> OPEN TO THE RIGHT OPPORTUNITIES & COLLABORATIONS</div>
+        </div>
+        <div class="code-card" aria-label="Decorative code card">
+          <div class="code-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="code-label">engineer.java</span></div>
+          <div class="code-line"><span class="dim">01</span> <span class="key">public class</span> Engineer {</div>
+          <div class="code-line"><span class="dim">02</span> &nbsp; focus = <span class="str">"Backend systems"</span>;</div>
+          <div class="code-line"><span class="dim">03</span> &nbsp; stack = {</div>
+          <div class="code-line"><span class="dim">04</span> &nbsp;&nbsp; <span class="str">"Java"</span>, <span class="str">"Spring Boot"</span>,</div>
+          <div class="code-line"><span class="dim">05</span> &nbsp;&nbsp; <span class="str">"Quarkus"</span>, <span class="str">"Kafka"</span></div>
+          <div class="code-line"><span class="dim">06</span> &nbsp; };</div>
+          <div class="code-line"><span class="dim">07</span> &nbsp; mindset = <span class="str">"Build to last"</span>;</div>
+          <div class="code-line"><span class="dim">08</span> }</div>
+          <div class="code-footer">/* Clean code. Clear thinking. Real impact. */</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="metrics">
+      <div class="wrap metric-grid">
+        <div class="metric"><strong>5+</strong><span>Years in software engineering</span></div>
+        <div class="metric"><strong>120K+</strong><span>Tickets handled monthly*</span></div>
+        <div class="metric"><strong>Java</strong><span>Core engineering focus</span></div>
+        <div class="metric"><strong>API</strong><span>Distributed systems & integration</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-index">01 / ABOUT</div><h2>Thoughtful engineering.<br>Measurable outcomes.</h2></div>
+          <p class="section-intro">I care about the details behind dependable software: clear boundaries, resilient integrations, performance and code that teams can evolve with confidence.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>I'm a software engineer with 5+ years of experience designing and developing backend applications in enterprise environments. My day-to-day work sits at the intersection of Java engineering, API design and distributed systems.</p>
+            <p>I've contributed to telecom and connected-mobility projects, working with cross-functional teams to deliver services that support business-critical workflows. I enjoy understanding a problem end to end — from the API contract and data model to deployment, observability and production behavior.</p>
+            <p>My approach is pragmatic: keep architectures understandable, make trade-offs explicit, and focus on solutions that remain reliable as systems grow.</p>
+            <div class="about-note">Currently focused on Java 17+, Spring Boot, Quarkus, microservices and event-driven architecture.</div>
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><span class="principle-no">01</span><div><strong>Production-minded</strong><span>Design for reliability, observability and real operating conditions.</span></div></div>
+            <div class="principle"><span class="principle-no">02</span><div><strong>API-first thinking</strong><span>Build consistent contracts and integrations that are easy to consume.</span></div></div>
+            <div class="principle"><span class="principle-no">03</span><div><strong>Continuous improvement</strong><span>Refine performance, code quality and delivery practices iteratively.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="expertise">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-index">02 / EXPERTISE</div><h2>The tools behind<br>the solutions.</h2></div>
+          <p class="section-intro">A practical engineering toolkit spanning backend development, integration, data and delivery.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal"><div class="skill-icon">01 /</div><h3>Backend engineering</h3><p>Robust services, domain-oriented design and maintainable application architecture.</p><div class="tags"><span class="tag">Java 11/17/21</span><span class="tag">Spring Boot</span><span class="tag">Quarkus</span><span class="tag">Hibernate</span></div></article>
+          <article class="skill-card reveal"><div class="skill-icon">02 /</div><h3>Distributed systems</h3><p>Service communication, asynchronous processing and resilient integrations.</p><div class="tags"><span class="tag">Microservices</span><span class="tag">Kafka</span><span class="tag">RabbitMQ</span><span class="tag">REST APIs</span></div></article>
+          <article class="skill-card reveal"><div class="skill-icon">03 /</div><h3>Data & persistence</h3><p>Data modeling, query optimization, caching and persistence strategies.</p><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">SQL</span></div></article>
+          <article class="skill-card reveal"><div class="skill-icon">04 /</div><h3>Quality engineering</h3><p>Testable code, automated validation and maintainable delivery pipelines.</p><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">SonarQube</span><span class="tag">Code review</span></div></article>
+          <article class="skill-card reveal"><div class="skill-icon">05 /</div><h3>Cloud & delivery</h3><p>Containerized applications and repeatable build and deployment workflows.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitLab CI</span><span class="tag">Jenkins</span></div></article>
+          <article class="skill-card reveal"><div class="skill-icon">06 /</div><h3>Frontend & collaboration</h3><p>End-to-end product collaboration and clear communication across teams.</p><div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Agile</span><span class="tag">Jira</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-index">03 / EXPERIENCE</div><h2>Where I've<br>made an impact.</h2></div>
+          <p class="section-intro">Experience across enterprise telecom platforms and connected mobility, with a focus on backend services and integration.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience reveal">
+            <div class="exp-date">CURRENT EXPERIENCE</div>
+            <div><div class="exp-title"><h3>Java Backend Engineer</h3><span class="tag">Telecom · Enterprise platforms</span></div><div class="exp-company">Sofrecom · Orange ecosystem</div><p class="exp-desc">Contributing to a Trouble Ticket Management platform and its microservices ecosystem. Working with Java, Quarkus, REST APIs and event-driven integrations; supporting API evolution, attachment services, access control and migration activities. The platform context includes high-volume operations, with more than 120,000 tickets handled per month.</p></div>
+          </article>
+          <article class="experience reveal">
+            <div class="exp-date">JUN 2021 — MAR 2022</div>
+            <div><div class="exp-title"><h3>Software Engineer</h3><span class="tag">Connected mobility</span></div><div class="exp-company">ACTIA</div><p class="exp-desc">Worked on an eBike-related application using Java and TypeScript in an Agile environment. Contributed to Spring-based microservices, Docker-based development and database query optimization. Applied caching improvements associated with a reported 20% reduction in server response time.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="skills-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-index">04 / SELECTED WORK</div><h2>Engineering in<br>the real world.</h2></div>
+          <p class="section-intro">A snapshot of problem spaces I've worked in. Details are intentionally generalized to respect project confidentiality.</p>
+        </div>
+        <div class="projects">
+          <article class="project reveal"><div class="project-top"><span>01 / Enterprise platform</span><span>API · Workflow</span></div><h3>High-volume ticket management</h3><p>Backend capabilities for incident and trouble-ticket workflows, integrating enterprise systems through standardized APIs and role-aware access rules.</p><div class="tags"><span class="tag">Java</span><span class="tag">Quarkus</span><span class="tag">TMF APIs</span><span class="tag">MongoDB</span></div></article>
+          <article class="project reveal"><div class="project-top"><span>02 / File services</span><span>Integration · Storage</span></div><h3>Scalable attachment service</h3><p>API evolution for file and metadata handling, including validation, multipart requests, object storage integration and service-level constraints.</p><div class="tags"><span class="tag">REST</span><span class="tag">Java</span><span class="tag">S3</span><span class="tag">Kubernetes</span></div></article>
+          <article class="project reveal"><div class="project-top"><span>03 / Connected mobility</span><span>Performance</span></div><h3>eBike application services</h3><p>Contributed to a connected-mobility application, improving data access patterns and applying caching to reduce backend response times.</p><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">Docker</span></div></article>
+          <article class="project reveal"><div class="project-top"><span>04 / Engineering practice</span><span>Delivery · Quality</span></div><h3>Reliable service delivery</h3><p>Collaborative engineering practices around automated pipelines, code quality, testing and containerized deployments for maintainable services.</p><div class="tags"><span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Docker</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div><div class="section-index">05 / CONTACT</div><h2>Have a meaningful<br>problem to solve?</h2><p>I'm open to discussing backend engineering opportunities, freelance collaborations and interesting technical challenges. Tell me what you're building.</p></div>
+          <div class="contact-actions">
+            <!-- Replace the placeholder links below with your real contact details. -->
+            <a class="button primary" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a>
+            <a class="button" href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> GHASSEN SGHAIER · BUILT WITH INTENTION.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
